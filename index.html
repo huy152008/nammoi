@@ -11,6 +11,36 @@
             margin: 0;
             padding: 0;
         }
+.baolixi {
+            margin-top: 30px;
+            background-color: #ff3b3b;
+            padding: 40px 20px 20px;
+            position: relative;
+            display: none;
+        }
+.nut-rut {
+    padding: 18px 40px;        
+    font-size: 24px;           
+    font-weight: bold;
+    background-color: #ff6b3b;
+    color: white;
+    border: 4px solid #c0392b;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.nut-rut:hover {
+    background-color: #ff4d2d;
+}
+
+.giay {
+            background-color: #fffdf5;
+            border: 2px solid #c0392b;
+            padding: 20px;
+            width: 85%;
+            margin: -60px auto 0;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+        }
 
         .baotuong {
             width: 80%;
@@ -27,6 +57,12 @@
             font-size: 48px;
             margin-bottom: 10px;
         }
+ .loichuc {
+            font-size: 18px;
+            color: #333;
+            text-align: center;
+            line-height: 1.6;
+        }   
 
         h2 {
             text-align: center;
@@ -109,59 +145,52 @@
     <audio controls autoplay>
         <source src="nhac_tet.mp3" type="audio/mpeg">
     </audio>
+<div class="khung">
+    <h1>🧧 RÚT QUẺ LÌ XÌ 🧧</h1>
+
+  <button class="nut-rut" onclick="rutQue()">🧧 Rút quẻ</button>
+
+    <div class="baolixi" id="baolixi">
+        <div class="giay">
+            <div class="tenque" id="tenque"></div>
+            <div class="loichuc" id="loichuc"></div>
+        </div>
+    </div>
 </div>
-<div class="khung" style="text-align:center;">
-    <h3>🧧 Rút Quẻ Đầu Xuân 🧧</h3>
-    <p>Nhấn nút để nhận một câu đối may mắn</p>
 
-    <button onclick="rutQue()" style="
-        font-size:20px;
-        padding:10px 25px;
-        background:#c62828;
-        color:white;
-        border:none;
-        border-radius:8px;
-        cursor:pointer;
-    ">
-        🎴 RÚT QUẺ
-    </button>
-</div>
-<div id="ketqua"></div>
- <script>
-        function rutQue() {
-            const que = [
-                {
-                    ten: "🌟 ĐẠI CÁT 🌟",
-                    loi: "Mọi việc hanh thông, tiền tài sung túc, vạn sự như ý."
-                },
-                {
-                    ten: "🍀 CÁT 🍀",
-                    loi: "Có may mắn nhỏ, công việc thuận lợi, nên nắm bắt cơ hội."
-                },
-                {
-                    ten: "⚖️ BÌNH ⚖️",
-                    loi: "Mọi việc ổn định, không nên vội vàng, giữ tâm an lành."
-                },
-                {
-                    ten: "🧧 KIẾT 🧧",
-                    loi: "Gia đạo yên vui, có tin tốt bất ngờ, gặp quý nhân giúp đỡ."
-                },
-                {
-                    ten: "⚠️ HUNG ⚠️",
-                    loi: "Cẩn trọng lời nói và hành động, tránh mâu thuẫn không đáng có."
-                }
-            ];
+<script>
+    function rutQue() {
+        const que = [
+            {
+                ten: "🎉 ĐẠI CÁT 🎉",
+                loi: "Mọi việc hanh thông, tiền tài sung túc, vạn sự như ý."
+            },
+            {
+                ten: "🍀 CÁT 🍀",
+                loi: "Có may mắn nhỏ, công việc thuận lợi."
+            },
+            {
+                ten: "⚖️ BÌNH ⚖️",
+                loi: "Mọi việc ổn định, giữ tâm an lành."
+            },
+            {
+                ten: "🧧 KIẾT 🧧",
+                loi: "Gia đạo yên vui, có tin tốt bất ngờ."
+            },
+            {
+                ten: "⚠️ HUNG ⚠️",
+                loi: "Cẩn trọng lời nói và hành động."
+            }
+        ];
 
-            const randomIndex = Math.floor(Math.random() * que.length);
-            const ketQua = que[randomIndex];
+        const randomIndex = Math.floor(Math.random() * que.length);
+        const ketQua = que[randomIndex];
 
-            document.getElementById("ketqua").innerHTML = `
-                <div>${ketQua.ten}</div>
-                <div class="loichuc">✨ ${ketQua.loi} ✨</div>
-            `;
-        }
-    </script>
+        document.getElementById("tenque").innerText = ketQua.ten;
+        document.getElementById("loichuc").innerText = "✨ " + ketQua.loi + " ✨";
+        document.getElementById("baolixi").style.display = "block";
+    }
+</script>
 
 </body>
 </html>
-
